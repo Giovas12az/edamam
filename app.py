@@ -3,8 +3,8 @@ import requests
 
 app = Flask(__name__)
 
-APP_ID = "2d7ea2b4"
-APP_KEY = "b0def98734d2e58c65ae33cc6804955c"
+APP_ID = "7264c429"
+APP_KEY = "0048b6613582c79af66e01caae6177e3"
 
 
 @app.route('/')
@@ -21,7 +21,7 @@ def buscar():
 
     url = (
         f"https://api.edamam.com/api/recipes/v2"
-        f"?type=public&q={query}&app_id={APP_ID}&app_key={APP_KEY}"
+        f"?type=public={query}app_id={APP_ID}app_key={APP_KEY}"
     )
 
     response = requests.get(url)
