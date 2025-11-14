@@ -1,37 +1,34 @@
 from flask import Flask, render_template, request
 import requests
 
+API_KEY = "sLOQcyN5wjjcoLFfb9y7p7Drc5Yp6kotwn8yF9XR"
+
 app = Flask(__name__)
-
-APP_ID = "7264c429"
-APP_KEY = "0048b6613582c79af66e01caae6177e3"
-
-
-@app.route('/')
-def index():
+@app.route('/') 
+def index(): 
     return render_template('index.html')
-
 
 @app.route('/buscar', methods=['GET'])
 def buscar():
     query = request.args.get('query', '').strip()
 
     if not query:
-        return render_template('resultados.html', recetas=[], mensaje="Por favor, escribe un ingrediente.")
+        return render_template('resultados.html', alimentos=[], mensaje="Por favor, escribe un alimento.")
 
-    url = (
-        f"https://api.edamam.com/api/recipes/v2"
-        f"?type=public={query}app_id={APP_ID}app_key={APP_KEY}"
-    )
+    url = "https://api.nal.usda.gov/fdc/v1/foods/search"
+    params = {
+        "query": query,
+        "api_key": API_KEY
+    }
 
-    response = requests.get(url)
+    response = requests.get(url, params=params)
     data = response.json()
 
-    if "hits" in data and len(data["hits"]) > 0:
-        recetas = data["hits"]
-        return render_template('resultados.html', recetas=recetas, mensaje=None)
+    if "foods" in data and len(data["foods"]) > 0:
+        alimentos = data["foods"]
+        return render_template('resultados.html', alimentos=alimentos, mensaje=None)
     else:
-        return render_template('resultados.html', recetas=[], mensaje="No se encontraron recetas para ese ingrediente.")
+        return render_template('resultados.html', alimentos=[], mensaje="No se encontraron alimentos para ese término.")
 
-if __name__ == '__main__':
+if __name__ == '__main__': 
     app.run(debug=True)

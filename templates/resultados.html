@@ -3,23 +3,36 @@
 {% block title %}Resultados{% endblock %}
 
 {% block content %}
-<h2>Resultados de la búsqueda</h2>
+<h1>Resultados de la búsqueda</h1>
+<form action="/" method="get">
+        <button type="submit" class="btn btn-info">Volver</button>
+    </form>
 
-{% if mensaje %}
-    <p><strong>{{ mensaje }}</strong></p>
-{% endif %}
+    {% if mensaje %}
+        <p>{{ mensaje }}</p>
+    {% endif %}
 
-{% if recetas %}
-    <div>
-        {% for r in recetas %}
-        <div class="receta">
-            <h3>{{ r.recipe.label }}</h3>
-            <img src="{{ r.recipe.image }}" alt="{{ r.recipe.label }}">
-            <p><a href="{{ r.recipe.url }}" target="_blank">Ver receta completa 🍴</a></p>
-        </div>
-        {% endfor %}
-    </div>
-{% endif %}
+    {% if alimentos %}
+        <ul>
+            {% for item in alimentos %}
+                <li>
+                    <strong>{{ item.description }}</strong><br>
 
-<a href="/"> Volver</a>
+                    <small>ID FDC: {{ item.fdcId }}</small><br>
+
+                    {% if item.foodNutrients %}
+                        <ul>
+                            {% for nutrient in item.foodNutrients %}
+                                <li>{{ nutrient.nutrientName }}: {{ nutrient.value }} {{ nutrient.unitName }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </li>
+                <hr>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+
+ 
 {% endblock %}
