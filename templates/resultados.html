@@ -1,38 +1,34 @@
 {% extends "base.html" %}
 
-{% block title %}Resultados{% endblock %}
-
+{% block title %}Informacion de Nutrientes{% endblock %}
 {% block content %}
 <h1>Resultados de la búsqueda</h1>
 <form action="/" method="get">
-        <button type="submit" class="btn btn-info">Volver</button>
-    </form>
+    <button type="submit" class="btn btn-info">Volver</button>
+</form>
 
-    {% if mensaje %}
-        <p>{{ mensaje }}</p>
-    {% endif %}
+{% if mensaje %}
+    <p>{{ mensaje }}</p>
+{% endif %}
 
-    {% if alimentos %}
-        <ul>
-            {% for item in alimentos %}
-                <li>
-                    <strong>{{ item.description }}</strong><br>
+{% if alimentos %}
+    <ul>
+        {% for item in alimentos %}
+            <li>
+                <h2>{{ item.description }}</h2>
+                <h3>ID FDC: {{ item.fdcId }}</h3>
 
-                    <small>ID FDC: {{ item.fdcId }}</small><br>
-
-                    {% if item.foodNutrients %}
-                        <ul>
-                            {% for nutrient in item.foodNutrients %}
-                                <li>{{ nutrient.nutrientName }}: {{ nutrient.value }} {{ nutrient.unitName }}</li>
-                            {% endfor %}
-                        </ul>
-                    {% endif %}
-                </li>
-                <hr>
-            {% endfor %}
-        </ul>
-    {% endif %}
-
-
- 
+                {% if item.foodNutrients %}
+                    <ul>
+                        {% for nutrient in item.foodNutrients %}
+                            <li>{{ nutrient.nutrientName }}: {{ nutrient.value }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No se encontraron nutrientes disponibles.</p>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
 {% endblock %}

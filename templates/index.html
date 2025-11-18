@@ -6,9 +6,9 @@
 {% block content %}
 <h1>Buscador de Alimentos - USDA FoodData Central</h1>
 
-<form action="/buscar" method="get">
+<form action="/buscar" class="text-center" method="get">
     <input type="text" class="form-control w-50 m-auto" name="query"
-           placeholder="Ingresa un alimento (ej: apple)">
+        placeholder="Ingresa un alimento (ej: apple)">
     <button type="submit" class="btn btn-info mt-3">Buscar</button>
 </form>
 {% endblock %}
